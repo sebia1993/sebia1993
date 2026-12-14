@@ -7,7 +7,7 @@
 - Aruba WLAN · ClearPass · Campus Switching · Troubleshooting
 - 반복 CLI 조회·상태 비교·보고를 Network Automation으로 개선
 
-[🌐 웹 이력서](https://sebia1993.github.io) · [🛠 프로젝트 상세](https://sebia1993.github.io/projects.html) · [🔍 장애분석 방식](https://sebia1993.github.io/troubleshooting.html) · [📚 학습 로드맵](https://sebia1993.github.io/roadmap.html)
+**[🚀 통합 기술 포트폴리오](https://sebia1993.github.io/portfolio.html)** · [🌐 웹 이력서](https://sebia1993.github.io) · [🛠 프로젝트 상세](https://sebia1993.github.io/projects.html) · [🔍 장애분석 방식](https://sebia1993.github.io/troubleshooting.html) · [📚 학습 로드맵](https://sebia1993.github.io/roadmap.html)
 
 ---
 
@@ -23,10 +23,12 @@
 
 ## 대표 프로젝트
 
-네트워크 운영·장애분석·Campus 변경검증 역량이 먼저 보이도록 대표 프로젝트를 선별했습니다.
+네트워크 운영·장애분석·Campus 변경 검증과 자동화 역량이 먼저 보이도록 대표 프로젝트를 선별했습니다. 통합 포트폴리오에서는 공개 저장소 검색·분류와 기술 역량, 운영 원칙을 확인할 수 있습니다.
 
 | 프로젝트 | 해결하려는 운영 문제 | 보여주는 역량 |
 |---|---|---|
+| [Aruba Wireless Quality Monitor (AWQM)](https://github.com/sebia1993/Aruba-Wireless-Quality-Monitor) | WLC·AP·Radio 품질 관측, 이력 및 장애 분석을 하나의 Windows 운영 대시보드로 통합 | WLAN 관측, SSH 수집, 상태 모델링, 운영 자동화 |
+| [Aruba AirWave AP Monitor](https://github.com/sebia1993/aruba-airwave-ap-monitor) | AP Down·신규·미복구·복구 이력 추적 | AP 감시, 상태 전이, 이력 관리 (실환경 연동 검증 범위는 README 참조) |
 | [Aruba Cluster Health Dashboard](https://github.com/sebia1993/aruba-cluster-health-dashboard) | 여러 Controller의 상태와 Client 분배를 반복 확인하는 점검 절차 통합 | Enterprise WLAN, 상태 모델링, 오탐 억제, 운영 자동화 |
 | [WLAN Troubleshooter KO](https://github.com/sebia1993/wlan-troubleshooter-ko) | PCAP/PCAPNG에서 무선→인증→DHCP→DNS→TCP 장애 근거 정리 | Packet Analysis, 802.11/EAPOL/RADIUS, 판단 경계 |
 | [HPE Comware Change Validator](https://github.com/sebia1993/hpe-comware-change-validator) | 작업 전·후 L2/L3 상태를 수작업으로 비교하는 절차 개선 | Campus Network, STP/LACP/VLAN, 변경 검증 |
@@ -78,6 +80,8 @@
 
 전체 네트워크 관련 공개 프로젝트:
 
+- [Aruba Wireless Quality Monitor](https://github.com/sebia1993/Aruba-Wireless-Quality-Monitor)
+- [Aruba AirWave AP Monitor](https://github.com/sebia1993/aruba-airwave-ap-monitor)
 - [Multi-target Ping Monitor](https://github.com/sebia1993/multi-target-ping-monitor)
 - [Aruba Cluster Health Dashboard](https://github.com/sebia1993/aruba-cluster-health-dashboard)
 - [Internal Network Transfer Diagnostics](https://github.com/sebia1993/internal-network-transfer-diagnostics)
