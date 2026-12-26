@@ -1,0 +1,11 @@
+{
+  "source": "synthetic",
+  "observations": [
+    {"id": "AP-01", "before": 18, "after": 19, "collected": true},
+    {"id": "AP-02", "before": 10, "after": 2, "collected": true},
+    {"id": "AP-03", "before": 20, "after": null, "collected": false},
+    {"id": "AP-04", "before": 4, "after": 0, "collected": true},
+    {"id": "AP-05", "before": 30, "after": 9, "collected": true},
+    {"id": "AP-06", "before": 10, "after": 3, "collected": true}
+  ]
+}

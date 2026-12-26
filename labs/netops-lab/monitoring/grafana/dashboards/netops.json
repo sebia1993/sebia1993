@@ -1,0 +1,199 @@
+{
+  "uid": "netops-ap-lab",
+  "title": "AP 관측 비교 · 합성 예제",
+  "description": "두 시점의 합성 스냅샷을 반복해서 읽습니다. 수집 실패와 단말 수 0을 구분합니다.",
+  "version": 1,
+  "schemaVersion": 41,
+  "refresh": "10s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "정상",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "netops-prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "netops_lab_aps{job=\"netops-lab\",state=\"normal\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "netops-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "급감 조사 후보",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "netops-prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "netops_lab_aps{job=\"netops-lab\",state=\"drop\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "netops-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "수집 실패",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "netops-prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "netops_lab_aps{job=\"netops-lab\",state=\"failed\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "netops-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "합성 스냅샷 반복 수집 · 상태별 AP 수",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "netops-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 6
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "netops_lab_aps{job=\"netops-lab\"}",
+          "legendFormat": "{{state}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "netops-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

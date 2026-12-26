@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP 관측 비교 · NetOps Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#182b40;font:15px/1.55 system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all}
+main{width:min(1040px,94vw);margin:4vh auto}header,footer,nav,.status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{color:#28558a;font-size:13px;letter-spacing:.05em;font-weight:700;border-bottom:1px solid #cdd9e4;padding-bottom:13px}
+header span{color:#465b72;font-size:12px}h1{font-size:clamp(23px,3vw,34px);margin:25px 0 3px;letter-spacing:-.04em}
+p{margin:0 0 20px;color:#42546b}section,.status article{background:white;border:1px solid #dce3eb;border-radius:13px}
+.status{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+.status article{padding:16px 20px;border-top:4px solid currentColor;font-weight:650}
+strong{display:block;font-size:34px;letter-spacing:-.035em}small{font-size:14px;font-weight:500}
+.normal{color:#087263}.drop{color:#ae4500}.failed{color:#6153a4}
+section{padding:16px 20px 8px}h2{font-size:19px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;border-top:1px solid #e3e8ef;white-space:nowrap}
+thead{font-size:13px;color:#4a5d74;background:#f6f8fa}th:first-child, td:last-child,th:last-child{text-align:left}
+td:last-child{font-size:14px;color:#42546b;white-space:normal}td span{font-size:13px;border-radius:6px;padding:4px 8px;font-weight:600}
+span.normal{background:#e3f5ef}span.drop{background:#ffedda}span.failed{background:#eeecfb}
+footer{margin:17px 3px;color:#53657b;font-size:13px}a{color:#195e98;text-underline-offset:4px}
+@media(max-width:740px){
+.status{gap:6px}.status article{padding:10px 5px;text-align:center;font-size:13px}strong{font-size:27px}section{padding:12px 8px 4px}
+table{font-size:13px}th,td{padding:9px 3px}td span{padding:3px 4px;font-size:12px}td:last-child, th:last-child{display:none}
+p{font-size:14px}header span{font-size:11px}footer{line-height:1.7}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>NETOPS LAB</b><span>합성 데이터 · 두 시점 비교</span></header>
+<h1>단말 급감과 수집 실패 구분하기</h1>
+<p>두 시점의 접속 단말 수를 비교합니다. 수집에 실패한 AP는 0대로 계산하지 않습니다.</p>
+<div class="status">
+<article class="normal">정상<strong>{{normal}}<small> 대</small></strong></article>
+<article class="drop">급감 후보<strong>{{drop}}<small> 대</small></strong></article>
+<article class="failed">수집 실패<strong>{{failed}}<small> 대</small></strong></article>
+</div>
+<section>
+<h2>AP별 관측 결과</h2>
+<table aria-label="AP별 접속 단말 수와 분류">
+<thead><tr><th>AP</th><th>이전</th><th>현재</th><th>증감</th><th>판정</th><th>근거 및 다음 확인</th></tr></thead>
+<tbody>{{rows}}</tbody>
+</table>
+</section>
+<footer><span>실습 기준은 이전 10대 이상, 감소 8대 이상, 현재가 이전의 30% 이하입니다. 급감은 조사 후보입니다.</span>
+<nav><a href="/api/v1/report">판정 JSON</a><a href="/metrics">Prometheus 지표</a></nav></footer>
+</main>
+</body>
+</html>
