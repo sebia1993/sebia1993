@@ -37,5 +37,10 @@ jobs:
           docker compose config --quiet
           docker compose up --build --detach --wait --wait-timeout 120
           docker compose ps
+          for pair in lab:8765 prometheus:9090 grafana:3000; do
+            service=${pair%:*}
+            port=${pair#*:}
+            test "$(docker compose port "$service" "$port")" = "127.0.0.1:$port"
+          done
           python3 -B verify_stack.py
           "$RUNNER_TEMP/ansible/bin/ansible-playbook" -i localhost, verify.yml -e verify_http=true

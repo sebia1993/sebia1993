@@ -40,4 +40,4 @@ services:
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
 networks:
   labnet:
-    internal: true
+    driver: bridge
