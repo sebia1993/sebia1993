@@ -12,6 +12,25 @@
 4. GitHub Actions에서 검토하는 커밋의 Windows 작업이 성공했는지 확인합니다.
 5. 실제 실행 파일을 평가한다면 Releases의 태그·자산·체크섬을 확인합니다. 테스트의 성공만으로 그 파일의 검증을 대신하지 않습니다.
 
+## 운영 판단을 보여 주는 여섯 가지 사례
+
+각 링크는 검토한 소스 시점에 고정했습니다. 화면은 공개 데모 또는 문서용 예시이며 현재 배포판과 일부 다를 수 있습니다. 아래 판정 예시와 화면의 수치는 별개입니다.
+
+| 프로젝트 | 합성 입력과 기대 판정 | 근거 | 추가로 확인할 사항 |
+|---|---|---|---|
+| [Aruba Wireless Quality Monitor](https://github.com/sebia1993/Aruba-Wireless-Quality-Monitor) | 단말 10대 → 2대 → 급감 관찰 시작 / 수집 응답 없음 → 판단 보류 | [검증 코드](https://github.com/sebia1993/Aruba-Wireless-Quality-Monitor/blob/9c85406f9887866e8d4d8ba47a67f5d788e3ea5a/tests/test_hang_detection.py) · [화면](https://github.com/sebia1993/Aruba-Wireless-Quality-Monitor/blob/9c85406f9887866e8d4d8ba47a67f5d788e3ea5a/docs/demo/AWQM_AP_Hang_Demo_30s_Cover.png) | AP 상태와 실제 단말의 인증·통신 결과를 대조해야 원인을 좁힐 수 있습니다. |
+| [HPE Comware Change Validator](https://github.com/sebia1993/hpe-comware-change-validator) | 계획된 전원 차단 → 계획된 단절 / 계획 밖 인접 손실 → 추가 조사 | [검증 코드](https://github.com/sebia1993/hpe-comware-change-validator/blob/373f5fe65244843217004bf5adbf53bbd45c89cb/tests/test_diff_engine.py) · [화면](https://github.com/sebia1993/hpe-comware-change-validator/blob/373f5fe65244843217004bf5adbf53bbd45c89cb/docs/images/compare-results.png) | 관리 접속이 돌아온 뒤에도 실제 서비스 경로를 확인합니다. |
+| [Aruba Wireless Policy Mapper](https://github.com/sebia1993/aruba-wireless-policy-mapper) | 첫 규칙의 주소 누락 → 판단 보류 / 첫 규칙이 일치 → 설정상 차단 | [검증 코드](https://github.com/sebia1993/aruba-wireless-policy-mapper/blob/f24ec3432e305210faed1f5a2d8bb21d09208f08/tests/test_acl_evaluator.py) · [화면](https://github.com/sebia1993/aruba-wireless-policy-mapper/blob/f24ec3432e305210faed1f5a2d8bb21d09208f08/docs/images/02-analysis.png) | 실제 단말에 부여된 동적 Role과 통신 경로를 별도로 확인합니다. |
+| [Aruba 2930F Config Backup](https://github.com/sebia1993/aruba-2930f-config-backup) | 페이지 경계의 두 행 → 선택한 행과 ID 유지 / 선택 결과 누락 → 파일 생성 중단 | [검증 코드](https://github.com/sebia1993/aruba-2930f-config-backup/blob/c3724cf4287c502dd60f238803a69eddd76bc1a8/local-web/tests/test_ping_files_path.py) · [화면](https://github.com/sebia1993/aruba-2930f-config-backup/blob/c3724cf4287c502dd60f238803a69eddd76bc1a8/docs/images/poe-query.png) | ICMP 응답만으로 업무 서비스의 정상 동작을 확정할 수 없습니다. |
+| [Aruba Client Live Tracker](https://github.com/sebia1993/aruba-client-live-tracker-) | 시험 도중 창 닫기 → 중단으로 기록 / 목표 시간 도달 → 수집 상태 확인 | [검증 코드](https://github.com/sebia1993/aruba-client-live-tracker-/blob/06d0694ca5cbbebfd640db74d0ecc71d18094262/tests/test_soak_run.py) · [화면](https://github.com/sebia1993/aruba-client-live-tracker-/blob/06d0694ca5cbbebfd640db74d0ecc71d18094262/docs/assets/v030-multi-dashboard.png) | 모의 세션의 종료 시험과 실제 단말의 로밍 품질은 별도 평가합니다. |
+| [Aruba Cluster Health Dashboard](https://github.com/sebia1993/aruba-cluster-health-dashboard) | 수집 실패 → 기존 사건 유지 / 경고 확인 처리 → 확인과 복구 분리 | [검증 코드](https://github.com/sebia1993/aruba-cluster-health-dashboard/blob/093da81d55b2c8bc1e260177c55aaa3bb74b2530/portfolio_demo/test_demo.py) · [화면](https://github.com/sebia1993/aruba-cluster-health-dashboard/blob/093da81d55b2c8bc1e260177c55aaa3bb74b2530/docs/images/dashboard-incident.png) | 일시적인 관측 실패와 실제 컨트롤러 장애를 구분합니다. |
+
+### 판정 규칙을 다시 확인한 결과
+
+2026년 12월 27일 Linux 환경에서 AWQM, Comware, Policy Mapper의 판정 모듈에 합성 입력을 각각 12개씩 적용했습니다. 판단을 보류해야 하는 5건을 포함해 36개 모두 사전에 정한 결과와 일치했습니다. 모듈별로 같은 입력을 30회 반복한 시간 측정은 처리 속도를 확인하기 위한 것이며, 표본 수에는 중복으로 더하지 않았습니다.
+
+Comware 모의 입력을 구성할 때 명령 분류를 모두 일반으로 두면 12건 중 8건만 일치했습니다. 저장소의 명령 분류 설정을 그대로 불러오면 12건이 일치합니다. 실장비 출력, 실제 장애 탐지율과 업무 시간 절감은 별도 측정이 필요합니다.
+
 ## 공개 프로젝트와 검토 근거
 
 | 운영 문제 | 프로젝트 | 먼저 읽을 근거 | 확인할 설계 판단 |
