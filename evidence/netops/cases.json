@@ -1,0 +1,44 @@
+{
+  "AWQM": [
+    {"id":"A01","label":"10대 유지 후 2대로 급감","clients":[10,10,10,10,10,2],"expected":"WATCH"},
+    {"id":"A02","label":"같은 기준에서 3대로 감소","clients":[10,10,10,10,10,3],"expected":"OBSERVED"},
+    {"id":"A03","label":"기준 5대에서 1대로 감소","clients":[5,5,5,5,5,1],"expected":"WATCH"},
+    {"id":"A04","label":"기준이 4대로 너무 작음","clients":[4,4,4,4,4,0],"expected":"OBSERVED"},
+    {"id":"A05","label":"단일 큰 값이 포함된 중앙값","clients":[10,10,13,90,8,2],"expected":"WATCH"},
+    {"id":"A06","label":"기준 5회가 채워지기 전","clients":[10,10,10,10,1],"expected":"OBSERVED"},
+    {"id":"A07","label":"새 수집 세션으로 전환","clients":[20,20,20,20,20,0],"last":"new_session","expected":"OBSERVED"},
+    {"id":"A08","label":"장시간 수집 공백","clients":[20,20,20,20,20,1],"last":"gap","expected":"OBSERVED"},
+    {"id":"A09","label":"수집 미완료","clients":[10,10,10,10,10,null],"last":"incomplete","expected":"UNKNOWN"},
+    {"id":"A10","label":"AP가 Up 상태가 아님","clients":[10,10,10,10,10,0],"last":"not_up","expected":"UNKNOWN"},
+    {"id":"A11","label":"120초 간격으로 급감 3회","clients":[10,10,10,10,10,2,1,2],"expected":"SUSTAINED"},
+    {"id":"A12","label":"지속된 급감 이후 3회 회복","clients":[10,10,10,10,10,2,1,2,8,9,9],"expected":"RECOVERED"}
+  ],
+  "HPE": [
+    {"id":"H01","label":"인터페이스 비정상 단절","kind":"interface_brief","before":"GE1/0/1 UP","after":"GE1/0/1 DOWN","expected":"Critical/unexpected"},
+    {"id":"H02","label":"인터페이스 유지","kind":"interface_brief","before":"GE1/0/1 UP","after":"GE1/0/1 UP","expected":"Unchanged/unknown"},
+    {"id":"H03","label":"시간 표시만 변경","kind":"interface_brief","before":"Current time is 01:00:00\nGE1/0/1 UP","after":"Current time is 01:30:00\nGE1/0/1 UP","expected":"Unchanged/unknown"},
+    {"id":"H04","label":"LACP 선택 포트 4개에서 2개로 감소","kind":"link_aggregation_summary","before":"Aggregation1 selected ports: 4","after":"Aggregation1 selected ports: 2","expected":"Critical/unexpected"},
+    {"id":"H05","label":"OSPF Full에서 Init으로 변경","kind":"ospf_peer","before":"OSPF Peer mock-neighbor State Full","after":"OSPF Peer mock-neighbor State Init","expected":"Critical/unexpected"},
+    {"id":"H06","label":"CPU 49%","kind":"cpu_usage","before":"5 seconds: 10%","after":"5 seconds: 49%","expected":"Info/unknown"},
+    {"id":"H07","label":"CPU 50% 경계","kind":"cpu_usage","before":"5 seconds: 10%","after":"5 seconds: 50%","expected":"Warning/unexpected"},
+    {"id":"H08","label":"CPU 70% 경계","kind":"cpu_usage","before":"5 seconds: 10%","after":"5 seconds: 70%","expected":"Critical/unexpected"},
+    {"id":"H09","label":"3호기 계획 단절","kind":"device_connectivity","stage":"bb3_off","before":true,"after":false,"expected":"Critical/expected"},
+    {"id":"H10","label":"3호기 예고 없는 단절","kind":"device_connectivity","stage":"pre_work","before":true,"after":false,"expected":"Critical/unexpected"},
+    {"id":"H11","label":"3호기 복구","kind":"device_connectivity","stage":"post_restore","before":false,"after":true,"expected":"Info/expected"},
+    {"id":"H12","label":"3호기 계획 단절과 4호기 OSPF 손실 동시 발생","kind":"device_connectivity","stage":"bb3_off","before":true,"after":false,"parallel_ospf":true,"expected":"Critical/expected + Critical/unexpected"}
+  ],
+  "POLICY": [
+    {"id":"P01","label":"선행 거부 규칙의 Alias 정보 누락","expected":"unknown"},
+    {"id":"P02","label":"Alias가 목적지와 일치","alias":"198.51.100.7","expected":"blocked"},
+    {"id":"P03","label":"Alias와 목적지가 다름","alias":"198.51.100.8","expected":"allowed"},
+    {"id":"P04","label":"선행 허용 규칙의 Alias 정보 누락","action":"permit","expected":"unknown"},
+    {"id":"P05","label":"선행 허용 조건 충족","action":"permit","alias":"198.51.100.7","expected":"allowed"},
+    {"id":"P06","label":"선행 허용 조건 불충족","action":"permit","alias":"198.51.100.8","expected":"blocked"},
+    {"id":"P07","label":"Alias 미확인이나 출발지 불일치","source":"host 192.0.2.72","expected":"allowed"},
+    {"id":"P08","label":"Alias 미확인이나 서비스 불일치","service":"svc-dns","expected":"allowed"},
+    {"id":"P09","label":"서비스와 목적지 일치","service":"svc-https","alias":"198.51.100.7","expected":"blocked"},
+    {"id":"P10","label":"선행 거부 대역에 목적지 포함","destination":"network 198.51.100.0 255.255.255.0","expected":"blocked"},
+    {"id":"P11","label":"선행 거부 대역에서 목적지 제외","destination":"network 203.0.113.0 255.255.255.0","expected":"allowed"},
+    {"id":"P12","label":"Role과 ACL 이름 불일치","acl":"other","alias":"198.51.100.7","expected":"unknown"}
+  ]
+}

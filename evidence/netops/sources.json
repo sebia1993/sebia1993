@@ -1,0 +1,5 @@
+{
+  "AWQM": {"repo":"Aruba-Wireless-Quality-Monitor","commit":"9c85406f9887866e8d4d8ba47a67f5d788e3ea5a","module":"awqm/hang_detection.py","entry":"PassiveRules.evaluate"},
+  "HPE": {"repo":"hpe-comware-change-validator","commit":"373f5fe65244843217004bf5adbf53bbd45c89cb","module":"core/diff_engine.py","entry":"DiffEngine.compare"},
+  "POLICY": {"repo":"aruba-wireless-policy-mapper","commit":"f24ec3432e305210faed1f5a2d8bb21d09208f08","module":"src/wlc_role_acl_collector/acl_evaluator.py","entry":"build_access_check_data + evaluate_access"}
+}
