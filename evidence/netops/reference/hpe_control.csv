@@ -1,0 +1,13 @@
+﻿id,expected,general,configured,changed
+H01,Critical/unexpected,Info/unknown,Critical/unexpected,True
+H02,Unchanged/unknown,Unchanged/unknown,Unchanged/unknown,False
+H03,Unchanged/unknown,Unchanged/unknown,Unchanged/unknown,False
+H04,Critical/unexpected,Info/unknown,Critical/unexpected,True
+H05,Critical/unexpected,Info/unknown,Critical/unexpected,True
+H06,Info/unknown,Info/unknown,Info/unknown,False
+H07,Warning/unexpected,Warning/unexpected,Warning/unexpected,False
+H08,Critical/unexpected,Critical/unexpected,Critical/unexpected,False
+H09,Critical/expected,Critical/expected,Critical/expected,False
+H10,Critical/unexpected,Critical/unexpected,Critical/unexpected,False
+H11,Info/expected,Info/expected,Info/expected,False
+H12,Critical/expected + Critical/unexpected,Critical/expected + Info/unknown,Critical/expected + Critical/unexpected,True
