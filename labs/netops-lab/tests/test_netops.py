@@ -162,7 +162,10 @@ class SummaryTests(unittest.TestCase):
     def test_mismatched_model_drafts_are_rejected(self):
         counts = netops.analyze(fixture())["counts"]
         for reply in ["AP 수량이 증가합니다", "정상 2대, 급감 후보 3대, 수집 실패 1대",
-                      "정상 3대, 급감 후보 2대, 수집 실패 1대, 추가 5대", "정상 3대"]:
+                      "정상 3대, 급감 후보 2대, 수집 실패 1대, 추가 5대", "정상 3대",
+                      "정상 3대, 급감 후보 2대, 수집 실패 1대, 장애가 증가 중입니다.",
+                      "정상 3대, 급감 후보 2대, 수집 실패 1대\n",
+                      "정상 3대, 급감 후보 2대, 수집 실패 1대는 아닙니다."]:
             self.assertFalse(netops.consistent(reply, counts))
 
     def test_disconnected_fallback(self):

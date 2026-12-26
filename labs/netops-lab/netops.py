@@ -61,12 +61,11 @@ def metrics(report):
 
 
 def consistent(text, counts):
-    if not isinstance(text, str) or len(text) > 150 or "\n" in text.strip():
-        return False
-    # A small model may omit a count, swap labels, or invent more numbers.
-    pairs = re.findall(r"(정상|급감 후보|수집 실패)\s*[:：]?\s*(\d+)\s*대", text)
-    return (len(pairs) == len(re.findall(r"\d+", text)) == 3
-            and dict(pairs) == {LABEL[k]: str(n) for k, n in counts.items()})
+    # Recheck the full output even if the server ignores its response schema.
+    # Matching only the numbers would still allow an unsupported diagnosis.
+    expected = (f"정상 {counts['normal']}대, 급감 후보 {counts['drop']}대, "
+                f"수집 실패 {counts['failed']}대")
+    return isinstance(text, str) and text == expected
 
 
 def summary(counts, model):
@@ -108,7 +107,7 @@ def summary(counts, model):
                 raw = result.get("response")
                 draft = json.loads(raw) if isinstance(raw, str) else None
                 text = draft.get("text") if isinstance(draft, dict) else None
-                if consistent(text, counts):
+                if isinstance(draft, dict) and set(draft) == {"text"} and consistent(text, counts):
                     return {"source": "ollama", "text": text.strip()}
     except (OSError, ValueError, HTTPException):
         pass
