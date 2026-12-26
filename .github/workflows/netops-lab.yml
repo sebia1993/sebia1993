@@ -1,0 +1,46 @@
+name: NetOps lab verification
+on:
+  pull_request:
+    branches: [main]
+    paths: ['labs/netops-lab/**', '.github/workflows/netops-lab.yml']
+  push:
+    branches: [main]
+    paths: ['labs/netops-lab/**', '.github/workflows/netops-lab.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Synthetic AP observations and dashboards
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: labs/netops-lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run tests and provision the local verifier
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          python3 -m venv "$RUNNER_TEMP/ansible"
+          "$RUNNER_TEMP/ansible/bin/pip" install 'ansible-core==2.20.12'
+      - name: Start disposable services and check real queries
+        shell: bash
+        run: |
+          set -euo pipefail
+          GRAFANA_ADMIN_PASSWORD=$(python3 -c 'import secrets; print(secrets.token_hex(18))')
+          export GRAFANA_ADMIN_PASSWORD
+          echo "::add-mask::$GRAFANA_ADMIN_PASSWORD"
+          export COMPOSE_PROJECT_NAME="netops-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'docker compose down -v --remove-orphans' EXIT
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 120
+          docker compose ps
+          for pair in lab:8765 prometheus:9090 grafana:3000; do
+            service=${pair%:*}
+            port=${pair#*:}
+            test "$(docker compose port "$service" "$port")" = "127.0.0.1:$port"
+          done
+          python3 -B verify_stack.py
+          "$RUNNER_TEMP/ansible/bin/ansible-playbook" -i localhost, verify.yml -e verify_http=true

@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 10s
+  scrape_timeout: 3s
+scrape_configs:
+  - job_name: "netops-lab"
+    static_configs:
+      - targets: ["lab:8765"]

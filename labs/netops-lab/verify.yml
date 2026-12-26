@@ -1,0 +1,42 @@
+---
+- name: 합성 AP 보고서의 판정 규칙을 로컬에서 검증
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    lab_url: "http://127.0.0.1:8765"
+    expected_counts:
+      normal: 3
+      drop: 2
+      failed: 1
+  tasks:
+    - name: 표준 라이브러리 단위 및 HTTP 시험
+      ansible.builtin.command:
+        argv: ["{{ ansible_playbook_python }}", "-B", "-m", "unittest", "discover", "-s", "tests"]
+        chdir: "{{ playbook_dir }}"
+      changed_when: false
+    - name: CLI 보고서 생성
+      ansible.builtin.command:
+        argv: ["{{ ansible_playbook_python }}", "-B", "{{ playbook_dir }}/netops.py", "report"]
+      register: cli_run
+      changed_when: false
+    - name: 합성 예제의 정답표와 비교
+      ansible.builtin.assert:
+        that:
+          - (cli_run.stdout | from_json).source == "synthetic"
+          - (cli_run.stdout | from_json).counts == expected_counts
+    - name: 실행 중인 로컬 서비스 비교
+      when: verify_http | default(false) | bool
+      block:
+        - name: 보고서 조회
+          ansible.builtin.uri:
+            url: "{{ lab_url }}/api/v1/report"
+            return_content: true
+            use_proxy: false
+            follow_redirects: none
+            timeout: 3
+          register: web_report
+        - name: CLI와 REST API의 전체 판정 비교
+          ansible.builtin.assert:
+            that:
+              - web_report.json == (cli_run.stdout | from_json)
